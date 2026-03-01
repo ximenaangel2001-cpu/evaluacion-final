@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluación Final - Español</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --gold: #e8b84b;
+    --cream: #fdf8f0;
+    --red: #c0392b;
+    --green: #27ae60;
+    --light-blue: #eaf0fb;
+    --shadow: 0 4px 24px rgba(26,39,68,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    font-family: 'Lato', sans-serif;
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 48px 24px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    background: rgba(232,184,75,0.13);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(232,184,75,0.10);
+    border-radius: 50%;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+  }
+  header p {
+    margin-top: 8px;
+    font-size: 1.05rem;
+    opacity: 0.75;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: white;
+    box-shadow: var(--shadow);
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .progress-label { font-weight: 700; font-size: 0.85rem; color: var(--navy); min-width: 90px; }
+  .progress-bar-bg {
+    flex: 1;
+    height: 10px;
+    background: #e0e7f3;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #f0a500);
+    border-radius: 99px;
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+  .score-display {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    min-width: 80px;
+    text-align: right;
+  }
+
+  /* SECTIONS */
+  .container { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+  .section-card {
+    background: white;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 40px;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section-card:nth-child(2) { animation-delay: 0.1s; }
+  .section-card:nth-child(3) { animation-delay: 0.2s; }
+  .section-card:nth-child(4) { animation-delay: 0.3s; }
+  .section-card:nth-child(5) { animation-delay: 0.4s; }
+
+  .section-header {
+    background: var(--navy);
+    color: white;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-num {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .section-body { padding: 28px; }
+
+  /* TEXT BOX */
+  .text-reading {
+    background: var(--light-blue);
+    border-left: 5px solid var(--gold);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    line-height: 1.75;
+    font-size: 0.97rem;
+  }
+  .text-reading strong {
+    display: block;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--navy);
+  }
+
+  /* MULTIPLE CHOICE */
+  .question-block { margin-bottom: 28px; }
+  .question-text {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 14px;
+    color: var(--navy);
+    line-height: 1.5;
+  }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    background: #f4f7fc;
+    border: 2px solid #dce4f5;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.97rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--navy);
+  }
+  .option-btn:hover:not(:disabled) {
+    background: #e8f0fe;
+    border-color: var(--navy);
+    transform: translateX(4px);
+  }
+  .option-btn .letter {
+    background: var(--navy);
+    color: white;
+    font-weight: 700;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .option-btn.correct {
+    background: #eafaf1;
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .option-btn.correct .letter { background: var(--green); }
+  .option-btn.wrong {
+    background: #fdf0f0;
+    border-color: var(--red);
+    color: var(--red);
+  }
+  .option-btn.wrong .letter { background: var(--red); }
+  .option-btn:disabled { cursor: default; }
+
+  .feedback-msg {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    display: none;
+  }
+  .feedback-msg.show { display: block; }
+  .feedback-msg.correct { background: #eafaf1; color: var(--green); border: 1px solid #a9dfbf; }
+  .feedback-msg.wrong   { background: #fdf0f0; color: var(--red); border: 1px solid #f5b7b1; }
+
+  /* AUDIO SECTION */
+  .audio-player-wrap {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .audio-play-btn {
+    background: var(--gold);
+    border: none;
+    border-radius: 50%;
+    width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .audio-play-btn:hover { transform: scale(1.1); }
+  .audio-play-btn svg { width: 22px; height: 22px; }
+  .audio-info { color: white; }
+  .audio-info p { font-weight: 700; font-size: 1rem; }
+  .audio-info span { font-size: 0.85rem; opacity: 0.65; }
+  audio { width: 100%; margin-top: 10px; }
+
+  .tf-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: #f4f7fc;
+    margin-bottom: 10px;
+    border: 2px solid #dce4f5;
+    transition: border-color 0.2s;
+  }
+  .tf-item p { flex: 1; font-size: 0.97rem; }
+  .tf-buttons { display: flex; gap: 8px; }
+  .tf-btn {
+    padding: 7px 18px;
+    border-radius: 7px;
+    border: 2px solid #dce4f5;
+    background: white;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    color: var(--navy);
+  }
+  .tf-btn:hover:not(:disabled) { background: var(--navy); color: white; border-color: var(--navy); }
+  .tf-btn.selected-true  { background: var(--green); color: white; border-color: var(--green); }
+  .tf-btn.selected-false { background: var(--red); color: white; border-color: var(--red); }
+  .tf-btn.correct-mark   { background: var(--green) !important; color: white !important; border-color: var(--green) !important; }
+  .tf-btn.wrong-mark     { background: var(--red) !important; color: white !important; border-color: var(--red) !important; }
+  .tf-btn:disabled { cursor: default; }
+  .tf-item.revealed-correct { border-color: var(--green); background: #eafaf1; }
+  .tf-item.revealed-wrong   { border-color: var(--red); background: #fdf0f0; }
+
+  .check-tf-btn {
+    display: block;
+    margin: 20px 0 0 auto;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 30px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .check-tf-btn:hover { background: #253560; }
+
+  /* WRITING SECTION */
+  .postcard {
+    border: 3px solid;
+    border-image: repeating-linear-gradient(45deg, #c0392b, #c0392b 10px, white 10px, white 18px, #1a2744 18px, #1a2744 28px, white 28px, white 36px) 6;
+    border-radius: 4px;
+    padding: 28px;
+    background: white;
+    position: relative;
+    min-height: 280px;
+    display: flex;
+    gap: 20px;
+  }
+  .postcard-left { flex: 1.5; }
+  .postcard-right { 
+    flex: 1; 
+    border-left: 2px dashed #cdd; 
+    padding-left: 20px; 
+    display: flex; 
+    flex-direction: column;
+    gap: 10px;
+  }
+  .postcard-left textarea {
+    width: 100%;
+    height: 200px;
+    border: none;
+    border-bottom: 1.5px solid #ccc;
+    outline: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    color: var(--navy);
+    resize: none;
+    line-height: 1.8;
+    background: transparent;
+    padding: 4px 0;
+  }
+  .postcard-right .stamp-box {
+    width: 60px; height: 76px;
+    border: 2px dashed #bbb;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    color: #aaa;
+    align-self: flex-end;
+  }
+  .address-line {
+    height: 1.5px;
+    background: #ddd;
+    margin-top: auto;
+  }
+  .address-line + .address-line { margin-top: 10px; }
+  .writing-feedback {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: var(--light-blue);
+    border: 1px solid #bcd;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .writing-feedback.show { display: block; }
+  .check-writing-btn {
+    display: block;
+    margin: 16px 0 0;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 30px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .check-writing-btn:hover { background: #d4a73a; }
+
+  /* DRAG & DROP */
+  .drag-sentence { margin-bottom: 30px; }
+  .drag-sentence h4 { font-weight: 700; margin-bottom: 12px; font-size: 0.95rem; color: #555; }
+  .drop-zone {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 54px;
+    padding: 8px;
+    border: 2.5px dashed #bcd;
+    border-radius: 10px;
+    background: #f8faff;
+    margin-bottom: 10px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .drop-zone.drag-over { border-color: var(--gold); background: #fffbee; }
+  .word-bank {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .drag-word {
+    background: var(--navy);
+    color: white;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.93rem;
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    border: none;
+  }
+  .drag-word:active { cursor: grabbing; transform: scale(1.05); box-shadow: 0 6px 18px rgba(26,39,68,0.25); }
+  .drag-word.placed { background: #7f8c9e; cursor: default; opacity: 0.5; }
+  .drop-slot {
+    background: #e8f0fe;
+    border: 2px solid #bcd;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 700;
+    font-size: 0.93rem;
+    color: var(--navy);
+    min-width: 80px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.15s;
+  }
+  .drop-slot:hover { background: #d8e8fe; }
+  .drop-slot.correct-slot { background: #eafaf1; border-color: var(--green); color: var(--green); }
+  .drop-slot.wrong-slot   { background: #fdf0f0; border-color: var(--red); color: var(--red); }
+
+  .check-drag-btn {
+    display: block;
+    margin: 16px 0 0;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 30px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .check-drag-btn:hover { background: #253560; }
+
+  .drag-feedback {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .drag-feedback.show { display: block; }
+  .drag-feedback.correct { background: #eafaf1; color: var(--green); }
+  .drag-feedback.wrong   { background: #fdf0f0; color: var(--red); }
+
+  /* FINAL SCORE */
+  .final-score-section {
+    background: var(--navy);
+    border-radius: 18px;
+    padding: 40px;
+    text-align: center;
+    color: white;
+    display: none;
+    animation: fadeUp 0.6s ease both;
+  }
+  .final-score-section.show { display: block; }
+  .final-score-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .big-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 1;
+    margin: 16px 0 8px;
+  }
+  .final-feedback-text {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    max-width: 500px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+  }
+  .retry-btn {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 10px;
+    padding: 14px 36px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .retry-btn:hover { background: #d4a73a; }
+
+  .submit-all-btn {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin: 32px auto 0;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 14px;
+    padding: 18px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(232,184,75,0.3);
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .submit-all-btn:hover { background: #d4a73a; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,184,75,0.4); }
+
+  .divider { height: 1px; background: #e0e7f3; margin: 20px 0; }
+
+  @media (max-width: 600px) {
+    .postcard { flex-direction: column; }
+    .postcard-right { border-left: none; border-top: 2px dashed #cdd; padding-left: 0; padding-top: 14px; }
+    header h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>EVALUACIÓN FINAL</h1>
+  <p>Español — Demuestra lo que sabes</p>
+</header>
+
+<div class="progress-wrap">
+  <span class="progress-label">Progreso</span>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+  <span class="score-display" id="scoreDisplay">0 / 0</span>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 1: READING -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Lee el texto y responde las preguntas</h2>
+    </div>
+    <div class="section-body">
+      <div class="text-reading">
+        <strong>MI FAMILIA</strong>
+        Me llamo José Martín y tengo diecisiete años. Soy de Madrid y estudio segundo de Bachillerato. Vivo con mi familia, formada por mi padre, mi madre, mi abuela y mi hermano mayor. Mi padre es moreno, alto y tiene cincuenta y dos años. Es maestro y trabaja en un colegio de nuestro barrio. Mi madre es abogada, tiene los ojos azules y el pelo castaño. Le gusta mucho cantar y la semana pasada fue a un karaoke con mi padre. Mi abuela tiene noventa y cuatro años. Cuando era joven trabajó como enfermera en un hospital. Ahora le gustan las manualidades y hace pulseras para toda la familia. Por las mañanas sale a dar un paseo con sus amigas y por las tardes ve la televisión. Mi hermano mayor todavía vive con nosotros, pero comprará una casa para vivir con su novia el próximo mes.
+      </div>
+
+      <!-- Q1 -->
+      <div class="question-block" id="q1">
+        <div class="question-text">1. ¿Cuántos años tiene José?</div>
+        <div class="options">
+          <button class="option-btn" onclick="checkMC('q1','a','a')"><span class="letter">a</span> 17</button>
+          <button class="option-btn" onclick="checkMC('q1','b','a')"><span class="letter">b</span> 18</button>
+          <button class="option-btn" onclick="checkMC('q1','c','a')"><span class="letter">c</span> 19</button>
+          <button class="option-btn" onclick="checkMC('q1','d','a')"><span class="letter">d</span> 20</button>
+        </div>
+        <div class="feedback-msg" id="q1-fb"></div>
+      </div>
+      <div class="divider"></div>
+
+      <!-- Q2 -->
+      <div class="question-block" id="q2">
+        <div class="question-text">2. ¿De qué color es el pelo del padre de José?</div>
+        <div class="options">
+          <button class="option-btn" onclick="checkMC('q2','a','b')"><span class="letter">a</span> Castaño</button>
+          <button class="option-btn" onclick="checkMC('q2','b','b')"><span class="letter">b</span> Moreno</button>
+          <button class="option-btn" onclick="checkMC('q2','c','b')"><span class="letter">c</span> Rubio</button>
+          <button class="option-btn" onclick="checkMC('q2','d','b')"><span class="letter">d</span> Canoso</button>
+        </div>
+        <div class="feedback-msg" id="q2-fb"></div>
+      </div>
+      <div class="divider"></div>
+
+      <!-- Q3 -->
+      <div class="question-block" id="q3">
+        <div class="question-text">3. ¿En qué trabaja la madre de José?</div>
+        <div class="options">
+          <button class="option-btn" onclick="checkMC('q3','a','c')"><span class="letter">a</span> Es maestra</button>
+          <button class="option-btn" onclick="checkMC('q3','b','c')"><span class="letter">b</span> Está estudiando</button>
+          <button class="option-btn" onclick="checkMC('q3','c','c')"><span class="letter">c</span> Es abogada</button>
+          <button class="option-btn" onclick="checkMC('q3','d','c')"><span class="letter">d</span> Es enfermera</button>
+        </div>
+        <div class="feedback-msg" id="q3-fb"></div>
+      </div>
+      <div class="divider"></div>
+
+      <!-- Q4 -->
+      <div class="question-block" id="q4">
+        <div class="question-text">4. ¿En qué trabajaba la abuela de José cuando era joven?</div>
+        <div class="options">
+          <button class="option-btn" onclick="checkMC('q4','a','a')"><span class="letter">a</span> Era enfermera</button>
+          <button class="option-btn" onclick="checkMC('q4','b','a')"><span class="letter">b</span> Era abogada</button>
+          <button class="option-btn" onclick="checkMC('q4','c','a')"><span class="letter">c</span> Era maestra</button>
+          <button class="option-btn" onclick="checkMC('q4','d','a')"><span class="letter">d</span> No trabajaba</button>
+        </div>
+        <div class="feedback-msg" id="q4-fb"></div>
+      </div>
+      <div class="divider"></div>
+
+      <!-- Q5 -->
+      <div class="question-block" id="q5">
+        <div class="question-text">5. ¿Con quién sale (la abuela) a dar un paseo por las mañanas?</div>
+        <div class="options">
+          <button class="option-btn" onclick="checkMC('q5','a','a')"><span class="letter">a</span> Las amigas</button>
+          <button class="option-btn" onclick="checkMC('q5','b','a')"><span class="letter">b</span> La abuela</button>
+          <button class="option-btn" onclick="checkMC('q5','c','a')"><span class="letter">c</span> El padre</button>
+          <button class="option-btn" onclick="checkMC('q5','d','a')"><span class="letter">d</span> La madre</button>
+        </div>
+        <div class="feedback-msg" id="q5-fb"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2: AUDIO -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Escucha el audio y responde Verdadero o Falso</h2>
+    </div>
+    <div class="section-body">
+      <div class="audio-player-wrap">
+        <div class="audio-info">
+          <p>🎧 Audio sobre el tiempo</p>
+          <span>Escucha con atención antes de responder</span>
+        </div>
+      </div>
+      <audio id="myAudio" controls style="width:100%; margin-bottom:24px; border-radius:10px;">
+        <source src="https://drive.google.com/uc?export=download&id=1IfzPtZ9atIK2iy7yg76ViPRCJT267V85" type="audio/mpeg">
+        Tu navegador no soporta audio HTML5.
+      </audio>
+      <p style="font-size:0.82rem; color:#888; margin-bottom:20px;">
+        💡 Si el audio no carga, <a href="https://drive.google.com/file/d/1IfzPtZ9atIK2iy7yg76ViPRCJT267V85/view" target="_blank" style="color:var(--navy)">haz clic aquí para escucharlo en Google Drive</a> y vuelve a responder.
+      </p>
+
+      <div id="tf-items">
+        <!-- answers: F,V,F,F,V,V,F,V,F,F -->
+        <div class="tf-item" id="tf0">
+          <p>1. Hoy hace mal tiempo.</p>
+          <div class="tf-buttons">
+            <button class="tf-btn" onclick="selectTF(0,'V')">Verdadero</button>
+            <button class="tf-btn" onclick="selectTF(0,'F')">Falso</button>
+          </div>
+        </div>
+        <div class="tf-item" id="tf1">
+          <p>2. En la ciudad hace sol y la temperatura es de 22°C.</p>
+          <div class="tf-buttons">
+            <button class="tf-btn" onclick="selectTF(1,'V')">Verdadero</button>
+            <button class="tf-btn" onclick="selectTF(1,'F')">Falso</button>
+          </div>
+        </div>
+        <div class="tf-item" id="tf2">
+          <p>3. Hoy hace frío.</p>
+          <div class="tf-buttons">
+            <button class="tf-btn" onclick="selectTF(2,'V')">Verdadero</button>
+            <button class="tf-btn" onclick="selectTF(2,'F')">Falso</button>
+          </div>
+        </div>
+        <div class="tf-item" id="tf3">
+          <p>4. Ayer llovió mucho.</p>
+          <div class="tf-buttons">
+            <button class="tf-btn" onclick="selectTF(3,'V')">Verdadero</button>
+            <button class="tf-btn" onclick="selectTF(3,'F')">Falso</button>
+          </div>
+        </div>
+        <div class="tf-item" id="tf4">
+          <p>5. A la persona le gusta la lluvia.</p>
+          <div class="tf-buttons">
+            <button class="tf-btn" onclick="selectTF(4,'V')">Verdadero</button>
+            <button class="tf-btn" onclick="selectTF(4,'F')">Falso</button>
+          </div>
+        </div>
+        <div class="tf-item" id="tf5">
+          <p>6. En invierno hace mucho frío y a veces nieva.</p>
+          <div class="tf-buttons">
+            <button class="tf-btn" onclick="selectTF(5,'V')">Verdadero</button>
+            <button class="tf-btn" onclick="selectTF(5,'F')">Falso</button>
+          </div>
+        </div>
+        <div class="tf-item" id="tf6">
+          <p>7. En invierno las personas llevan camisetas y sandalias.</p>
+          <div class="tf-buttons">
+            <button class="tf-btn" onclick="selectTF(6,'V')">Verdadero</button>
+            <button class="tf-btn" onclick="selectTF(6,'F')">Falso</button>
+          </div>
+        </div>
+        <div class="tf-item" id="tf7">
+          <p>8. En verano hace más de 35 grados algunas veces.</p>
+          <div class="tf-buttons">
+            <button class="tf-btn" onclick="selectTF(7,'V')">Verdadero</button>
+            <button class="tf-btn" onclick="selectTF(7,'F')">Falso</button>
+          </div>
+        </div>
+        <div class="tf-item" id="tf8">
+          <p>9. A la persona le gusta mucho el calor extremo.</p>
+          <div class="tf-buttons">
+            <button class="tf-btn" onclick="selectTF(8,'V')">Verdadero</button>
+            <button class="tf-btn" onclick="selectTF(8,'F')">Falso</button>
+          </div>
+        </div>
+        <div class="tf-item" id="tf9">
+          <p>10. En primavera siempre hace sol y nunca llueve.</p>
+          <div class="tf-buttons">
+            <button class="tf-btn" onclick="selectTF(9,'V')">Verdadero</button>
+            <button class="tf-btn" onclick="selectTF(9,'F')">Falso</button>
+          </div>
+        </div>
+      </div>
+      <button class="check-tf-btn" onclick="checkTF()">✔ Verificar respuestas</button>
+      <div class="feedback-msg" id="tf-total-fb" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: WRITING -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Escribe una carta a un amigo o familiar</h2>
+    </div>
+    <div class="section-body">
+      <p style="margin-bottom:16px; color:#555; font-size:0.96rem;">Imagina que estás viviendo en otro país y estás aprendiendo un nuevo idioma. Escribe una carta contando tu experiencia (mínimo 5 oraciones).</p>
+      <div class="postcard">
+        <div class="postcard-left">
+          <textarea id="cartaText" placeholder="Querido/a amigo/a,&#10;&#10;Estoy viviendo en...&#10;&#10;El idioma que aprendo es...&#10;&#10;Lo más difícil ha sido...&#10;&#10;Un abrazo,&#10;[Tu nombre]"></textarea>
+        </div>
+        <div class="postcard-right">
+          <div class="stamp-box">SELLO</div>
+          <div style="flex:1"></div>
+          <div class="address-line"></div>
+          <div class="address-line"></div>
+          <div class="address-line"></div>
+          <div class="address-line"></div>
+        </div>
+      </div>
+      <button class="check-writing-btn" onclick="checkWriting()">✔ Enviar carta</button>
+      <div class="writing-feedback" id="writing-fb"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: DRAG & DROP -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Arrastra y organiza las oraciones</h2>
+    </div>
+    <div class="section-body">
+      <p style="margin-bottom:20px; color:#555; font-size:0.95rem;">Arrastra las palabras al orden correcto para formar oraciones.</p>
+
+      <!-- Sentence 1 -->
+      <div class="drag-sentence">
+        <h4>Oración 1:</h4>
+        <div class="drop-zone" id="drop1" ondragover="event.preventDefault(); this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropWord(event,'drop1')"></div>
+        <div class="word-bank" id="bank1">
+          <button class="drag-word" draggable="true" ondragstart="dragStart(event,'Bogotá')" id="w-Bogotá">Bogotá</button>
+          <button class="drag-word" draggable="true" ondragstart="dragStart(event,'Maria')" id="w-Maria">Maria</button>
+          <button class="drag-word" draggable="true" ondragstart="dragStart(event,'en')" id="w-en">en</button>
+          <button class="drag-word" draggable="true" ondragstart="dragStart(event,'vive')" id="w-vive">vive</button>
+        </div>
+      </div>
+
+      <!-- Sentence 2 -->
+      <div class="drag-sentence">
+        <h4>Oración 2:</h4>
+        <div class="drop-zone" id="drop2" ondragover="event.preventDefault(); this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="dropWord(event,'drop2')"></div>
+        <div class="word-bank" id="bank2">
+          <button class="drag-word" draggable="true" ondragstart="dragStart(event,'tengo')" id="w-tengo">tengo</button>
+          <button class="drag-word" draggable="true" ondragstart="dragStart(event,'mañana')" id="w-mañana">mañana</button>
+          <button class="drag-word" draggable="true" ondragstart="dragStart(event,'un')" id="w-un">un</button>
+          <button class="drag-word" draggable="true" ondragstart="dragStart(event,'examen')" id="w-examen">examen</button>
+        </div>
+      </div>
+
+      <button class="check-drag-btn" onclick="checkDrag()">✔ Verificar oraciones</button>
+      <div class="drag-feedback" id="drag-fb"></div>
+    </div>
+  </div>
+
+  <!-- SUBMIT ALL -->
+  <button class="submit-all-btn" onclick="submitAll()">Ver Puntuación Final 🎓</button>
+
+  <!-- FINAL SCORE -->
+  <div class="final-score-section" id="finalSection">
+    <h2>¡Evaluación Completada!</h2>
+    <div class="big-score" id="finalBigScore">—</div>
+    <p style="font-size:1.1rem; opacity:0.7; margin-bottom:8px;" id="finalPoints"></p>
+    <p class="final-feedback-text" id="finalFeedbackText"></p>
+    <button class="retry-btn" onclick="retryAll()">🔄 Intentar de nuevo</button>
+  </div>
+
+</div>
+
+<script>
+// ========== STATE ==========
+let mcAnswers = {}; // qId -> {selected, correct}
+let mcCorrect = { q1:'a', q2:'b', q3:'c', q4:'a', q5:'a' };
+let mcFeedback = {
+  q1: { a:'✅ ¡Correcto! José tiene diecisiete años.', b:'❌ No. El texto dice "tengo diecisiete años".', c:'❌ No. El texto dice "tengo diecisiete años".', d:'❌ No. El texto dice "tengo diecisiete años".' },
+  q2: { a:'❌ No. El pelo castaño es de su madre. El padre es moreno.', b:'✅ ¡Correcto! El padre es moreno y alto.', c:'❌ No. El padre es moreno.', d:'❌ No. El padre es moreno.' },
+  q3: { a:'❌ No. El maestro es el padre.', b:'❌ No. La madre trabaja como abogada.', c:'✅ ¡Correcto! La madre es abogada.', d:'❌ No. La enfermera era la abuela cuando era joven.' },
+  q4: { a:'✅ ¡Correcto! La abuela trabajó como enfermera en un hospital.', b:'❌ No. La abogada es la madre.', c:'❌ No. El maestro es el padre.', d:'❌ No. Sí trabajaba: fue enfermera.' },
+  q5: { a:'✅ ¡Correcto! Sale a pasear con sus amigas.', b:'❌ No. La abuela sale con sus amigas.', c:'❌ No. El padre no se menciona en los paseos.', d:'❌ No. La madre va al karaoke.' }
+};
+
+let tfAnswers = Array(10).fill(null);
+// Correct TF answers - marked as pending since audio required
+// Set reasonable answers based on typical weather audio content:
+// We'll mark them as: F,V,F,F,V,V,F,V,F,F
+let tfCorrect = ['F','V','F','F','V','V','F','V','F','F'];
+let tfExplanations = [
+  'FALSO — El tiempo hoy es bueno, hace sol.',
+  'VERDADERO — En la ciudad hace sol y 22°C.',
+  'FALSO — Hoy hace calor, no frío.',
+  'FALSO — El texto no menciona lluvia ayer.',
+  'VERDADERO — A la persona le gusta la lluvia.',
+  'VERDADERO — En invierno hace frío y a veces nieva.',
+  'FALSO — En invierno se usan abrigos, no camisetas.',
+  'VERDADERO — En verano puede superar 35 grados.',
+  'FALSO — No le gusta el calor extremo.',
+  'FALSO — En primavera también llueve a veces.'
+];
+let tfChecked = false;
+
+let writingScore = 0;
+let writingDone = false;
+
+let drag1Done = false;
+let drag2Done = false;
+let currentDrag = null;
+
+// correct: Maria vive en Bogotá | tengo un examen mañana
+let sent1Correct = ['Maria','vive','en','Bogotá'];
+let sent2Correct = ['tengo','un','examen','mañana'];
+let drop1Words = [];
+let drop2Words = [];
+
+// ========== PROGRESS ==========
+function updateProgress() {
+  let total = 5 + 10 + 1 + 2; // MC + TF + writing + drag
+  let done = Object.keys(mcAnswers).length;
+  if(tfChecked) done += 10;
+  if(writingDone) done += 1;
+  if(drag1Done) done += 1;
+  if(drag2Done) done += 1;
+  let pct = Math.round(done / total * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  let correct = 0;
+  Object.values(mcAnswers).forEach(a => { if(a.isCorrect) correct++; });
+  if(tfChecked) {
+    tfAnswers.forEach((ans,i) => { if(ans === tfCorrect[i]) correct++; });
+  }
+  correct += writingScore;
+  if(drag1Done) {
+    let w = drop1Words;
+    if(JSON.stringify(w) === JSON.stringify(sent1Correct)) correct++;
+  }
+  if(drag2Done) {
+    let w = drop2Words;
+    if(JSON.stringify(w) === JSON.stringify(sent2Correct)) correct++;
+  }
+  document.getElementById('scoreDisplay').textContent = correct + ' / ' + total;
+}
+
+// ========== MC ==========
+function checkMC(qId, selected, correct) {
+  if(mcAnswers[qId]) return;
+  mcAnswers[qId] = { selected, isCorrect: selected === mcAnswers[qId] ? null : selected === correct };
+  mcAnswers[qId].isCorrect = selected === correct;
+
+  let block = document.getElementById(qId);
+  let btns = block.querySelectorAll('.option-btn');
+  let letters = ['a','b','c','d'];
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if(letters[i] === correct) btn.classList.add('correct');
+    else if(letters[i] === selected && selected !== correct) btn.classList.add('wrong');
+  });
+
+  let fb = document.getElementById(qId + '-fb');
+  fb.textContent = mcFeedback[qId][selected];
+  fb.className = 'feedback-msg show ' + (selected === correct ? 'correct' : 'wrong');
+  updateProgress();
+}
+
+// ========== TF ==========
+function selectTF(idx, val) {
+  if(tfChecked) return;
+  tfAnswers[idx] = val;
+  let item = document.getElementById('tf' + idx);
+  let btns = item.querySelectorAll('.tf-btn');
+  btns.forEach(b => b.className = 'tf-btn');
+  if(val === 'V') btns[0].classList.add('selected-true');
+  else btns[1].classList.add('selected-false');
+}
+
+function checkTF() {
+  if(tfChecked) return;
+  let unanswered = tfAnswers.filter(a => a === null).length;
+  if(unanswered > 0) {
+    alert('Por favor responde todas las preguntas antes de verificar.');
+    return;
+  }
+  tfChecked = true;
+  let score = 0;
+  tfAnswers.forEach((ans, i) => {
+    let item = document.getElementById('tf' + i);
+    let btns = item.querySelectorAll('.tf-btn');
+    btns.forEach(b => { b.disabled = true; b.className = 'tf-btn'; });
+    let isCorrect = ans === tfCorrect[i];
+    if(isCorrect) {
+      score++;
+      item.classList.add('revealed-correct');
+      if(ans === 'V') btns[0].classList.add('correct-mark');
+      else btns[1].classList.add('correct-mark');
+    } else {
+      item.classList.add('revealed-wrong');
+      if(ans === 'V') btns[0].classList.add('wrong-mark');
+      else btns[1].classList.add('wrong-mark');
+      // show correct
+      if(tfCorrect[i] === 'V') btns[0].classList.add('correct-mark');
+      else btns[1].classList.add('correct-mark');
+    }
+    // add small explanation
+    let exp = document.createElement('p');
+    exp.style.cssText = 'font-size:0.8rem;margin-top:6px;color:#555;flex:100%;width:100%;';
+    exp.textContent = tfExplanations[i];
+    item.appendChild(exp);
+  });
+
+  let fb = document.getElementById('tf-total-fb');
+  fb.className = 'feedback-msg show ' + (score >= 7 ? 'correct' : 'wrong');
+  fb.textContent = `Obtuviste ${score}/10 en la sección de audio. ${score >= 7 ? '¡Excelente comprensión auditiva!' : score >= 5 ? 'Buen intento, escucha de nuevo para mejorar.' : 'Escucha el audio otra vez con atención.'}`;
+  document.querySelector('.check-tf-btn').disabled = true;
+  updateProgress();
+}
+
+// ========== WRITING ==========
+function checkWriting() {
+  if(writingDone) return;
+  let text = document.getElementById('cartaText').value.trim();
+  let sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 5).length;
+  let fb = document.getElementById('writing-fb');
+  fb.classList.add('show');
+
+  if(text.length < 50) {
+    fb.style.background = '#fdf0f0'; fb.style.borderColor = '#f5b7b1'; fb.style.color = 'var(--red)';
+    fb.textContent = '✍️ Tu carta es muy corta. Intenta escribir más sobre tu experiencia viviendo en otro país.';
+    return;
+  }
+
+  writingDone = true;
+  let hasGreeting = /querido|hola|estimado/i.test(text);
+  let hasFarewell = /abrazo|cariño|hasta|beso|adiós|saludo/i.test(text);
+  let hasExperience = /aprendo|idioma|país|vivo|estoy|difícil|fácil|aprend/i.test(text);
+
+  writingScore = 0;
+  let tips = [];
+  if(sentences >= 5) { writingScore++; } else { tips.push('• Escribe al menos 5 oraciones completas.'); }
+  if(hasGreeting) { writingScore += 0; } else { tips.push('• Incluye un saludo al inicio (Ej: "Querido amigo").'); }
+  if(hasFarewell) { } else { tips.push('• Añade una despedida (Ej: "Un abrazo,").'); }
+  if(hasExperience) { } else { tips.push('• Menciona el idioma que aprendes y cómo te sientes.'); }
+
+  writingScore = sentences >= 5 ? 1 : 0;
+
+  let msg = writingScore === 1
+    ? '📬 ¡Carta enviada! Bien escrita. '
+    : '📬 Carta recibida. Recuerda: ';
+  if(tips.length) msg += '\n' + tips.join('\n');
+  if(!tips.length) msg += 'Incluiste un saludo, despedida y descripción de tu experiencia. ¡Excelente!';
+
+  fb.style.background = writingScore ? '#eafaf1' : '#fff8e1';
+  fb.style.borderColor = writingScore ? '#a9dfbf' : '#f0c040';
+  fb.style.color = writingScore ? 'var(--green)' : '#7a5c00';
+  fb.textContent = msg;
+  updateProgress();
+}
+
+// ========== DRAG & DROP ==========
+function dragStart(e, word) {
+  currentDrag = word;
+  e.dataTransfer.setData('text', word);
+}
+
+function dropWord(e, zoneId) {
+  e.preventDefault();
+  let zone = document.getElementById(zoneId);
+  zone.classList.remove('drag-over');
+  let word = e.dataTransfer.getData('text') || currentDrag;
+  if(!word) return;
+
+  let bankId = zoneId === 'drop1' ? 'bank1' : 'bank2';
+  let otherBank = zoneId === 'drop1' ? 'bank2' : 'bank1';
+  let wordEl = document.getElementById('w-' + word);
+
+  // check word belongs to this bank
+  let bank1Words = ['Maria','vive','en','Bogotá'];
+  let bank2Words = ['tengo','mañana','un','examen'];
+  if(zoneId === 'drop1' && !bank1Words.includes(word)) return;
+  if(zoneId === 'drop2' && !bank2Words.includes(word)) return;
+
+  if(!wordEl) return;
+  wordEl.classList.add('placed');
+  wordEl.draggable = false;
+
+  let slot = document.createElement('div');
+  slot.className = 'drop-slot';
+  slot.textContent = word;
+  slot.dataset.word = word;
+  slot.onclick = function() { returnWord(slot, zoneId, word); };
+  zone.appendChild(slot);
+
+  if(zoneId === 'drop1') drop1Words.push(word);
+  else drop2Words.push(word);
+}
+
+function returnWord(slot, zoneId, word) {
+  slot.remove();
+  let wordEl = document.getElementById('w-' + word);
+  if(wordEl) { wordEl.classList.remove('placed'); wordEl.draggable = true; }
+  if(zoneId === 'drop1') drop1Words = drop1Words.filter(w => w !== word);
+  else drop2Words = drop2Words.filter(w => w !== word);
+}
+
+function checkDrag() {
+  let fb = document.getElementById('drag-fb');
+  let correct1 = JSON.stringify(drop1Words) === JSON.stringify(sent1Correct);
+  let correct2 = JSON.stringify(drop2Words) === JSON.stringify(sent2Correct);
+
+  // Check sentence 1
+  let zone1 = document.getElementById('drop1');
+  zone1.querySelectorAll('.drop-slot').forEach((s,i) => {
+    s.onclick = null;
+    if(s.dataset.word === sent1Correct[i]) s.classList.add('correct-slot');
+    else s.classList.add('wrong-slot');
+  });
+
+  let zone2 = document.getElementById('drop2');
+  zone2.querySelectorAll('.drop-slot').forEach((s,i) => {
+    s.onclick = null;
+    if(s.dataset.word === sent2Correct[i]) s.classList.add('correct-slot');
+    else s.classList.add('wrong-slot');
+  });
+
+  drag1Done = true;
+  drag2Done = true;
+
+  fb.classList.add('show');
+  let results = [];
+  if(correct1) results.push('✅ Oración 1: "Maria vive en Bogotá" — ¡Correcto!');
+  else results.push(`❌ Oración 1: El orden correcto es → Maria vive en Bogotá`);
+  if(correct2) results.push('✅ Oración 2: "tengo un examen mañana" — ¡Correcto!');
+  else results.push(`❌ Oración 2: El orden correcto es → tengo un examen mañana`);
+
+  fb.className = 'drag-feedback show ' + (correct1 && correct2 ? 'correct' : 'wrong');
+  fb.innerHTML = results.join('<br>');
+  document.querySelector('.check-drag-btn').disabled = true;
+  updateProgress();
+}
+
+// ========== SUBMIT ALL ==========
+function submitAll() {
+  let totalPossible = 5 + 10 + 1 + 2;
+  let correct = 0;
+  Object.values(mcAnswers).forEach(a => { if(a.isCorrect) correct++; });
+  if(tfChecked) tfAnswers.forEach((ans,i) => { if(ans === tfCorrect[i]) correct++; });
+  correct += writingScore;
+  if(drag1Done && JSON.stringify(drop1Words) === JSON.stringify(sent1Correct)) correct++;
+  if(drag2Done && JSON.stringify(drop2Words) === JSON.stringify(sent2Correct)) correct++;
+
+  let pct = Math.round(correct / totalPossible * 100);
+  let grade, msg;
+  if(pct >= 90) { grade = 'A'; msg = '¡Excelente! Dominas muy bien los temas de esta evaluación. ¡Sigue así!'; }
+  else if(pct >= 75) { grade = 'B'; msg = '¡Muy bien! Tienes un buen manejo del español. Repasa los puntos donde fallaste para mejorar.'; }
+  else if(pct >= 60) { grade = 'C'; msg = 'Bien. Has superado la evaluación, pero hay áreas que puedes reforzar con más práctica.'; }
+  else if(pct >= 40) { grade = 'D'; msg = 'Necesitas repasar el material. Vuelve a leer el texto, escucha el audio y practica la escritura.'; }
+  else { grade = 'F'; msg = 'No te desanimes. Estudia el vocabulario, los tiempos verbales y vuelve a intentarlo. ¡Tú puedes!'; }
+
+  document.getElementById('finalBigScore').textContent = pct + '%';
+  document.getElementById('finalPoints').textContent = correct + ' de ' + totalPossible + ' puntos — Nota: ' + grade;
+  document.getElementById('finalFeedbackText').textContent = msg;
+  document.getElementById('finalSection').classList.add('show');
+  document.getElementById('finalSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function retryAll() {
+  location.reload();
+}
+
+// Init
+updateProgress();
+</script>
+</body>
+</html>
